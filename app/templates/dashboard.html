@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Stock Picker{% endblock %}
+
+{% block content %}
+<h2>Today's Top Picks <small style="color:var(--muted);font-weight:400;">{{ today }}</small></h2>
+
+{% if picks %}
+<div class="picks-grid">
+    {% for pick in picks %}
+    <div class="pick-card">
+        <h3>
+            <span class="rank">{{ pick.rank }}</span>
+            {{ pick.stock.ticker }}
+            {% if pick.price %}<span class="price">${{ "%.2f"|format(pick.price) }}</span>{% endif %}
+        </h3>
+        <div class="meta">{{ pick.stock.name }} · {{ pick.stock.sector }}</div>
+
+        <dl class="detail-grid">
+            <dt>Insider Activity</dt>
+            <dd>{{ pick.insider_buys }} buys / {{ pick.insider_sells }} sells</dd>
+
+            <dt>Institutional</dt>
+            <dd>{% if pick.institutional_pct is not none %}{{ "%.1f"|format(pick.institutional_pct) }}%{% else %}N/A{% endif %}</dd>
+
+            <dt>ESG Score</dt>
+            <dd>{% if pick.esg_score is not none %}{{ "%.1f"|format(pick.esg_score) }}{% else %}N/A{% endif %}
+                <small>(E:{{ pick.esg_environmental or 'N/A' }} S:{{ pick.esg_social or 'N/A' }} G:{{ pick.esg_governance or 'N/A' }})</small>
+            </dd>
+
+            <dt>Sentiment</dt>
+            <dd>{% if pick.sentiment_score is not none %}{{ "%.2f"|format(pick.sentiment_score) }}{% else %}N/A{% endif %}
+                {% if pick.sentiment_label %}({{ pick.sentiment_label }}){% endif %}
+            </dd>
+
+            <dt>Analyst Target</dt>
+            <dd>
+                {% if pick.analyst_target_mean is not none %}
+                    ${{ "%.2f"|format(pick.analyst_target_mean) }}
+                    ({{ "$%.2f"|format(pick.analyst_target_low or 0) }}–${{ "%.2f"|format(pick.analyst_target_high or 0) }})
+                {% else %}N/A{% endif %}
+                {% if pick.analyst_consensus %}· {{ pick.analyst_consensus }}{% endif %}
+            </dd>
+
+            <dt>2-6wk Change</dt>
+            <dd>
+                {% if pick.price_change_2_6wk is not none %}
+                    <span class="{{ 'pass' if pick.price_change_2_6wk >= 0 else 'fail' }}">
+                        {{ "%+.1f"|format(pick.price_change_2_6wk) }}%
+                    </span>
+                {% else %}N/A{% endif %}
+            </dd>
+
+            <dt>6wk-2yr Trend</dt>
+            <dd>
+                {% if pick.price_change_6wk_2yr is not none %}
+                    <span class="{{ 'pass' if pick.price_change_6wk_2yr >= 0 else 'fail' }}">
+                        {{ "%+.1f"|format(pick.price_change_6wk_2yr) }}%
+                    </span>
+                {% else %}N/A{% endif %}
+            </dd>
+
+            {% if pick.govt_alignment %}
+            <dt>Gov't Alignment</dt>
+            <dd>{{ pick.govt_alignment }}</dd>
+            {% endif %}
+
+            {% if pick.ai_relevance %}
+            <dt>AI Relevance</dt>
+            <dd>{{ pick.ai_relevance }}</dd>
+            {% endif %}
+        </dl>
+
+        {% if pick.description %}
+        <details>
+            <summary>Company Description</summary>
+            <p style="font-size:0.85rem;">{{ pick.description[:500] }}{% if pick.description|length > 500 %}...{% endif %}</p>
+        </details>
+        {% endif %}
+
+        {% if pick.news_articles %}
+        <details>
+            <summary>Recent News ({{ pick.news_articles|length }})</summary>
+            <ul class="news-list">
+                {% for article in pick.news_articles %}
+                <li><a href="{{ article.url }}" target="_blank">{{ article.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        <div class="links">
+            {% if pick.edgar_10k_url %}<a href="{{ pick.edgar_10k_url }}" target="_blank" class="btn btn-sm btn-primary">10-K Filing</a>{% endif %}
+            <a href="{{ pick.simply_wall_st_url }}" target="_blank" class="btn btn-sm btn-primary">Simply Wall St</a>
+            <a href="{{ pick.marketbeat_url }}" target="_blank" class="btn btn-sm btn-primary">MarketBeat</a>
+        </div>
+
+        {% if pick.takeaway %}
+        <div class="takeaway">{{ pick.takeaway }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No picks for today yet.</p>
+    <form action="/run-screening" method="post" style="margin-top:1rem;">
+        <button type="submit" class="btn btn-primary">Run Screening Now</button>
+    </form>
+    <p style="font-size:0.85rem;margin-top:0.5rem;">Make sure you have stocks in your <a href="/watchlist">watchlist</a> first.</p>
+</div>
+{% endif %}
+{% endblock %}

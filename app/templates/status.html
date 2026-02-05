@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Status — Stock Picker{% endblock %}
+
+{% block content %}
+<h2>Scheduler Status</h2>
+
+<div class="status-card">
+    <dl class="detail-grid">
+        <dt>Scheduler</dt>
+        <dd>{{ "Running" if scheduler_running else "Stopped" }}</dd>
+
+        <dt>Scheduled Time</dt>
+        <dd>{{ "%02d:%02d"|format(schedule_hour, schedule_minute) }} (daily)</dd>
+
+        {% for job in jobs %}
+        <dt>Job: {{ job.id }}</dt>
+        <dd>Next run: {{ job.next_run or "N/A" }}</dd>
+        {% endfor %}
+
+        <dt>Last Screening</dt>
+        <dd>{{ last_run or "Never" }}</dd>
+
+        <dt>Total Picks</dt>
+        <dd>{{ total_picks }}</dd>
+
+        <dt>Active Stocks</dt>
+        <dd>{{ active_stocks }}</dd>
+    </dl>
+</div>
+
+<form action="/run-screening" method="post">
+    <button type="submit" class="btn btn-primary">Run Screening Now</button>
+</form>
+{% endblock %}

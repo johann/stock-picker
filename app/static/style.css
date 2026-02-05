@@ -1,0 +1,269 @@
+/* Stock Picker — custom styles on top of Pico CSS */
+
+:root {
+    --brand: #2563eb;
+    --brand-light: #dbeafe;
+    --green: #16a34a;
+    --red: #dc2626;
+    --muted: #6b7280;
+}
+
+body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 2px solid var(--brand);
+    margin-bottom: 1.5rem;
+}
+
+nav .brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--brand);
+    text-decoration: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+nav a:hover, nav a.active {
+    color: var(--brand);
+}
+
+/* Pick cards */
+.picks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.pick-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background: #fff;
+}
+
+.pick-card h3 {
+    margin: 0 0 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pick-card .rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.pick-card .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.pick-card .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.detail-grid dt {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.detail-grid dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+
+.takeaway {
+    font-style: italic;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    background: var(--brand-light);
+    border-radius: 4px;
+    margin-top: 0.75rem;
+}
+
+.links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Watchlist table */
+.watchlist-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.watchlist-table th,
+.watchlist-table td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.watchlist-table tr:hover {
+    background: #f9fafb;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-active {
+    background: #dcfce7;
+    color: var(--green);
+}
+
+.badge-inactive {
+    background: #fee2e2;
+    color: var(--red);
+}
+
+/* Add stock form */
+.add-form {
+    display: flex;
+    gap: 0.75rem;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.add-form label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.add-form input {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.add-form button {
+    padding: 0.45rem 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-danger {
+    background: var(--red);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+/* History */
+.history-group {
+    margin-bottom: 2rem;
+}
+
+.history-group h3 {
+    border-bottom: 2px solid var(--brand-light);
+    padding-bottom: 0.5rem;
+}
+
+/* Status page */
+.status-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+/* News list */
+.news-list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.news-list li {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.news-list li:last-child {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+}

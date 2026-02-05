@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}History — Stock Picker{% endblock %}
+
+{% block content %}
+<h2>Pick History</h2>
+
+{% if grouped_picks %}
+    {% for pick_date, picks in grouped_picks.items() %}
+    <div class="history-group">
+        <h3>{{ pick_date }}</h3>
+        <div class="picks-grid">
+            {% for pick in picks %}
+            <div class="pick-card">
+                <h3>
+                    <span class="rank">{{ pick.rank }}</span>
+                    {{ pick.stock.ticker }}
+                    {% if pick.price %}<span class="price">${{ "%.2f"|format(pick.price) }}</span>{% endif %}
+                </h3>
+                <div class="meta">{{ pick.stock.name }} · {{ pick.stock.sector }}</div>
+                <dl class="detail-grid">
+                    <dt>Insider</dt>
+                    <dd>{{ pick.insider_buys }}B / {{ pick.insider_sells }}S</dd>
+                    <dt>Sentiment</dt>
+                    <dd>{{ pick.sentiment_label or 'N/A' }}</dd>
+                    <dt>2-6wk</dt>
+                    <dd>
+                        {% if pick.price_change_2_6wk is not none %}
+                            <span class="{{ 'pass' if pick.price_change_2_6wk >= 0 else 'fail' }}">{{ "%+.1f"|format(pick.price_change_2_6wk) }}%</span>
+                        {% else %}N/A{% endif %}
+                    </dd>
+                    <dt>6wk-2yr</dt>
+                    <dd>
+                        {% if pick.price_change_6wk_2yr is not none %}
+                            <span class="{{ 'pass' if pick.price_change_6wk_2yr >= 0 else 'fail' }}">{{ "%+.1f"|format(pick.price_change_6wk_2yr) }}%</span>
+                        {% else %}N/A{% endif %}
+                    </dd>
+                </dl>
+                {% if pick.takeaway %}
+                <div class="takeaway">{{ pick.takeaway }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <p>No historical picks yet. Run a screening to generate your first picks.</p>
+</div>
+{% endif %}
+{% endblock %}
